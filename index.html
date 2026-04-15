@@ -6,7 +6,6 @@
 <title>Leonardo Santos · Super Sorte</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
-/* (todo o CSS permanece igual ao que você já tem) */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --preto: #080808;
@@ -23,6 +22,8 @@
 }
 html { scroll-behavior: smooth; }
 body { background: var(--preto); color: var(--branco); font-family: var(--fb); overflow-x: hidden; }
+
+/* BARRA AGÊNCIA */
 .agencia-bar {
   background: rgba(0,232,122,0.07);
   border-bottom: 1px solid rgba(0,232,122,0.12);
@@ -33,6 +34,8 @@ body { background: var(--preto); color: var(--branco); font-family: var(--fb); o
   letter-spacing: .04em;
 }
 .agencia-bar strong { color: var(--verde); }
+
+/* HERO */
 .hero {
   padding: 2.5rem 1.25rem 2rem;
   text-align: center;
@@ -46,7 +49,8 @@ body { background: var(--preto); color: var(--branco); font-family: var(--fb); o
   pointer-events: none;
 }
 .avatar-ring {
-  width: 86px; height: 86px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   border: 2px solid rgba(0,232,122,.35);
   padding: 3px;
@@ -57,11 +61,21 @@ body { background: var(--preto); color: var(--branco); font-family: var(--fb); o
   width: 100%; height: 100%;
   border-radius: 50%;
   background: var(--cinza2);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--ff);
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--verde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
 }
 .hero-nome {
   font-family: var(--ff);
@@ -99,13 +113,39 @@ body { background: var(--preto); color: var(--branco); font-family: var(--fb); o
   font-size: .72rem;
   font-weight: 600;
   letter-spacing: .05em;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1rem;
   animation: fadeUp .45s .08s ease both;
 }
 .badge-urgencia::before {
   content: ''; width: 6px; height: 6px;
   background: var(--verde); border-radius: 50%;
   animation: pulsar 1.8s ease infinite;
+}
+/* Badge horário live */
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  color: #ff8888;
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  animation: fadeUp .45s .1s ease both;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  animation: pisca 1s step-end infinite;
+}
+@keyframes pisca {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 @keyframes pulsar { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
 .hero-btns { display: flex; flex-direction: column; gap: .75rem; max-width: 340px; margin: 0 auto; animation: fadeUp .45s .22s ease both; }
@@ -228,21 +268,107 @@ tbody tr.destaque td:last-child { color: var(--verde); }
 }
 .passo-txt strong { display: block; font-size: .875rem; font-weight: 500; margin-bottom: 2px; }
 .passo-txt span { font-size: .8rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
-.prova-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
-.prova-item {
-  background: var(--cinza2); border: 1px solid rgba(255,255,255,.05);
-  border-radius: 14px; padding: 1.1rem;
+/* VÍDEOS */
+.video-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
 }
-.prova-txt { font-size: .85rem; color: rgba(244,241,237,.7); line-height: 1.65; font-style: italic; margin-bottom: .75rem; font-weight: 300; }
-.prova-autor { display: flex; align-items: center; gap: 8px; }
-.prova-av {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: rgba(0,232,122,.12);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--ff); font-size: .68rem; font-weight: 700; color: var(--verde);
+.video-card {
+  background: var(--cinza2);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.05);
 }
-.prova-nome { font-size: .8rem; font-weight: 500; }
-.prova-cid { font-size: .7rem; color: var(--muted2); }
+.video-card.vertical {
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.video-card video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+}
+.video-label {
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--verde);
+  background: rgba(0,232,122,.05);
+  letter-spacing: 0.5px;
+}
+.video-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 640px) {
+  .video-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+/* SEÇÃO BIA */
+.bia-section {
+  background: linear-gradient(135deg, var(--cinza2) 0%, #0a0a0a 100%);
+  border: 1px solid rgba(0,232,122,.2);
+  border-radius: 24px;
+  margin: 0 1.25rem 2rem;
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+}
+.bia-title {
+  font-family: var(--ff);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.bia-title span { color: var(--verde); }
+.bia-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+.bia-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.bia-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--cinza);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 60px;
+  padding: 0.8rem 1.2rem;
+  color: white;
+  font-size: 0.85rem;
+  outline: none;
+  transition: 0.2s;
+}
+.bia-input:focus { border-color: var(--verde); }
+.bia-button {
+  background: var(--verde);
+  color: var(--preto);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 60px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.bia-button:hover { background: var(--verde-esc); transform: scale(1.02); }
+.bia-aviso {
+  font-size: 0.65rem;
+  color: var(--muted2);
+  margin-top: 1rem;
+}
 .cta-final {
   background: var(--cinza); border: 1px solid rgba(0,232,122,.15);
   border-radius: 18px; padding: 2rem 1.5rem;
@@ -275,12 +401,17 @@ footer p { font-size: .68rem; color: rgba(244,241,237,.15); }
 <section class="hero">
   <div class="avatar-ring">
     <div class="avatar-inner">
-      LS
+      <img src="https://tvpronta.com/mascote.png" alt="Mascote Mais Talentto">
     </div>
   </div>
   <h1 class="hero-nome">Leonardo Santos</h1>
   <div class="hero-local">Parceiro Super Sorte · Campos dos Goytacazes-RJ</div>
   <div class="badge-urgencia">VAGAS LIMITADAS · CADASTRO GRÁTIS</div>
+  <!-- NOVO BADGE DE HORÁRIO -->
+  <div class="badge-live">
+    <span class="live-dot"></span>
+    LIVE AO VIVO HOJE ÀS <strong>21:00</strong>
+  </div>
   <p class="hero-bio">
     Olá! Comecei com R$10 e em poucos meses já tenho uma renda extra real todo mês. Quero te mostrar como funciona — sem enrolação.
   </p>
@@ -305,15 +436,64 @@ footer p { font-size: .68rem; color: rgba(244,241,237,.15); }
 
 <div class="sec"><div class="card"><div class="card-tag">Passo a passo</div><h2 class="card-title">Simples assim</h2><div class="passos"><div class="passo"><div class="passo-n">1</div><div class="passo-txt"><strong>Cadastre-se gratuitamente</strong><span>Sem custo de entrada. O cadastro é 100% grátis e leva menos de 2 minutos.</span></div></div><div class="passo"><div class="passo-n">2</div><div class="passo-txt"><strong>Ative seu bilhete por R$10</strong><span>Todo mês você renova seu bilhete e mantém sua posição ativa na matriz e nos sorteios.</span></div></div><div class="passo"><div class="passo-n">3</div><div class="passo-txt"><strong>Participe dos sorteios</strong><span>A cada grupo de 10 participantes formado, o sorteio acontece automaticamente e o ganhador recebe R$27 via PIX na hora.</span></div></div><div class="passo"><div class="passo-n">4</div><div class="passo-txt"><strong>Receba da sua rede</strong><span>A cada novo ticket ativo em sua rede (até o 10º nível), você recebe automaticamente sua parte da distribuição via PIX.</span></div></div></div></div></div>
 
-<div class="sec"><div class="card"><div class="card-tag">Matriz 3x10 forçada</div><h2 class="card-title">Veja quanto você pode ganhar <span>por nível</span></h2><p class="card-body" style="margin-bottom:.25rem">A cada ticket de R$10 ativo na sua rede, R$0,50 é distribuído para você naquele nível. Com a matriz 3x10 forçada, cada nível multiplica por 3 o número de participantes.</p><div class="matriz-wrap"><table><thead><tr><th>Nível</th><th>Pessoas</th><th>Por pessoa</th><th>Ganho do nível</th></tr></thead><tbody><tr><td>Nível 1</td><td>3</td><td>R$0,50</td><td>R$1,50</td></tr><tr><td>Nível 2</td><td>9</td><td>R$0,50</td><td>R$4,50</td></tr><tr><td>Nível 3</td><td>27</td><td>R$0,50</td><td>R$13,50</td></tr><tr><td>Nível 4</td><td>81</td><td>R$0,50</td><td>R$40,50</td></tr><tr><td>Nível 5</td><td>243</td><td>R$0,50</td><td>R$121,50</td></tr><tr><td>Nível 6</td><td>729</td><td>R$0,50</td><td>R$364,50</td></tr><tr><td>Nível 7</td><td>2.187</td><td>R$0,50</td><td>R$1.093,50</td></tr><tr class="destaque"><td>Nível 8 ★</td><td>6.561</td><td>R$0,50</td><td>R$3.280,50</td></tr><tr><td>Nível 9</td><td>19.683</td><td>R$0,50</td><td>R$9.841,50</td></tr><tr><td>Nível 10</td><td>59.049</td><td>R$0,50</td><td>R$29.524,50</td></tr><tr class="total-row"><td colspan="3">Total acumulado (10 níveis)</td><td>R$44.485,50</td></tr></tbody></table></div><p style="font-size:.72rem;color:var(--muted2);margin-top:.75rem;line-height:1.5;">* Valores referentes à distribuição mensal com todos os níveis ativos e participantes com mínimo de 3 ativos diretos. Resultados variam conforme o crescimento da rede.</p></div></div>
+<!-- SEÇÃO DE VÍDEOS (conforme briefing) -->
+<div class="sec">
+  <div class="card">
+    <div class="card-tag">Assista antes de começar</div>
+    <h2 class="card-title">Entenda o potencial com <span>nossos vídeos</span></h2>
+    <div class="video-grid">
+      <!-- Vídeo 1 - Vertical (convite) -->
+      <div class="video-card vertical">
+        <video controls playsinline preload="metadata">
+          <source src="https://tvpronta.com/convite.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
+        <div class="video-label">📹 Convite especial – assista até o final</div>
+      </div>
+      <!-- Vídeos horizontais (dois lado a lado) -->
+      <div class="video-row">
+        <div class="video-card">
+          <video controls playsinline preload="metadata">
+            <source src="https://tvpronta.com/super-saque.mp4" type="video/mp4">
+          </video>
+          <div class="video-label">💰 Como funciona o saque + rede</div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata">
+            <source src="https://tvpronta.com/matriz-3x10.mp4" type="video/mp4">
+          </video>
+          <div class="video-label">📊 Entenda a matriz 3x10 forçada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec"><div class="card"><div class="card-tag">Matriz 3x10 forçada</div><h2 class="card-title">Veja quanto você pode ganhar <span>por nível</span></h2><p class="card-body" style="margin-bottom:.25rem">A cada ticket de R$10 ativo na sua rede, R$0,50 é distribuído para você naquele nível. Com a matriz 3x10 forçada, cada nível multiplica por 3 o número de participantes.</p><div class="matriz-wrap"><table><thead><tr><th>Nível</th><th>Pessoas</th><th>Por pessoa</th><th>Ganho do nível</th></tr></thead><tbody><tr><td>Nível 1</td><td>3</td><td>R$0,50</td><td>R$1,50</td></tr><tr><td>Nível 2</td><td>9</td><td>R$0,50</td><td>R$4,50</td></tr><tr><td>Nível 3</td><td>27</td><td>R$0,50</td><td>R$13,50</td></tr><tr><td>Nível 4</td><td>81</td><td>R$0,50</td><td>R$40,50</td></tr><tr><td>Nível 5</td><td>243</td><td>R$0,50</td><td>R$121,50</td></tr><tr><td>Nível 6</td><td>729</td><td>R$0,50</td><td>R$364,50</td><tr></tr><td class="destaque">Nível 7</td><td>2.187</td><td>R$0,50</td><td>R$1.093,50</td></tr>
+<tr class="destaque"><td>Nível 8 ★</td><td>6.561</td><td>R$0,50</td><td>R$3.280,50</td></tr>
+<tr><td>Nível 9</td><td>19.683</td><td>R$0,50</td><td>R$9.841,50</td></tr>
+<tr><td>Nível 10</td><td>59.049</td><td>R$0,50</td><td>R$29.524,50</td></tr>
+<tr class="total-row"><td colspan="3">Total acumulado (10 níveis)</td><td>R$44.485,50</td></tr>
+</tbody></table></div><p style="font-size:.72rem;color:var(--muted2);margin-top:.75rem;">* Valores referentes à distribuição mensal com todos os níveis ativos. Resultados variam.</p></div></div>
 
 <div class="sec"><div class="ganho-box"><div class="ganho-cima">Exemplo real — sua rede no nível 8</div><div class="ganho-val">R$3.280</div><div class="ganho-sub">por mês só do nível 8 da sua matriz</div><div class="ganho-linha"></div><div class="ganho-detalhe">6.561 participantes × R$0,50 = <strong>R$3.280,50/mês</strong></div></div></div>
 
-<div class="sec"><div class="card"><div class="card-tag">Como funciona o saque</div><h2 class="card-title">Transparência total na <span>distribuição</span></h2><p class="card-body">A cada saque realizado, 10% do valor é distribuído automaticamente em rede — 1% para cada nível. Veja como fica em um saque de R$100:</p><div class="saque-grid"><div class="saque-row"><span class="saque-label">Valor do saque</span><span class="saque-val">R$100,00</span></div><div class="saque-row"><span class="saque-label">Taxa de distribuição em rede (10%)</span><span class="saque-val">R$10,00</span></div><div class="saque-row"><span class="saque-label">Cada nível recebe (1% = R$1,00)</span><span class="saque-val">× 10 níveis</span></div><div class="saque-row total"><span class="saque-label">Você recebe líquido</span><span class="saque-val verde">R$90,00 via PIX</span></div></div><p style="font-size:.75rem;color:var(--muted2);margin-top:.9rem;line-height:1.55;">Os 10% distribuídos na rede são pagos pelos participantes abaixo de você na matriz — chegando automaticamente para quem está nos níveis acima. Quanto mais saques sua rede faz, mais você recebe passivamente.</p></div></div>
+<div class="sec"><div class="card"><div class="card-tag">Como funciona o saque</div><h2 class="card-title">Transparência total na <span>distribuição</span></h2><p class="card-body">A cada saque realizado, 10% do valor é distribuído automaticamente em rede — 1% para cada nível. Veja como fica em um saque de R$100:</p><div class="saque-grid"><div class="saque-row"><span class="saque-label">Valor do saque</span><span class="saque-val">R$100,00</span></div><div class="saque-row"><span class="saque-label">Taxa de distribuição em rede (10%)</span><span class="saque-val">R$10,00</span></div><div class="saque-row"><span class="saque-label">Cada nível recebe (1% = R$1,00)</span><span class="saque-val">× 10 níveis</span></div><div class="saque-row total"><span class="saque-label">Você recebe líquido</span><span class="saque-val verde">R$90,00 via PIX</span></div></div><p style="font-size:.75rem;color:var(--muted2);margin-top:.9rem;">Os 10% distribuídos na rede são pagos pelos participantes abaixo de você na matriz — chegando automaticamente para quem está nos níveis acima.</p></div></div>
 
 <div class="sec"><div class="card"><div class="card-tag">Simulação de renda</div><h2 class="card-title">Se sua rede chegar ao <span>nível 8</span></h2><p class="card-body" style="margin-bottom:1rem">Supondo que cada participante da sua rede saque em média R$100/mês, veja o que chega para você automaticamente só dos 10% distribuídos:</p><div class="saque-grid"><div class="saque-row"><span class="saque-label">Participantes no nível 8</span><span class="saque-val">6.561 pessoas</span></div><div class="saque-row"><span class="saque-label">Saque médio por pessoa</span><span class="saque-val">R$100,00</span></div><div class="saque-row"><span class="saque-label">Você recebe 1% de cada saque</span><span class="saque-val">R$1,00 por pessoa</span></div><div class="saque-row total"><span class="saque-label">Sua renda passiva do nível 8</span><span class="saque-val verde">R$6.561/mês</span></div></div></div></div>
 
 <div class="sec"><div class="card"><div class="card-tag">Quem já está dentro</div><h2 class="card-title">O que estão dizendo</h2><div class="prova-grid"><div class="prova-item"><p class="prova-txt">"Comecei sem acreditar muito. No segundo mês já tinha recebido mais de R$47 via PIX só da rede. Com R$10 de investimento isso foi surreal."</p><div class="prova-autor"><div class="prova-av">MF</div><div><div class="prova-nome">Marcos F.</div><div class="prova-cid">São Paulo / SP</div></div></div></div><div class="prova-item"><p class="prova-txt">"O PIX cai automático, não precisa pedir. Já indiquei 3 pessoas e a rede tá crescendo sozinha. Melhor R$10 que já gastei."</p><div class="prova-autor"><div class="prova-av">CA</div><div><div class="prova-nome">Carla A.</div><div class="prova-cid">Recife / PE</div></div></div></div></div></div></div>
+
+<!-- SEÇÃO BIA (IA da Mais Talentto) -->
+<div class="bia-section">
+  <div class="bia-title">BIA <span>· Inteligência Artificial</span></div>
+  <div class="bia-text">Fique por dentro de novos projetos, treinamentos e oportunidades. Cadastre-se na nossa lista de espera.</div>
+  <form class="bia-form" action="#" method="post">
+    <input type="email" class="bia-input" placeholder="Seu melhor e-mail" required>
+    <button type="submit" class="bia-button">Quero entrar na lista</button>
+  </form>
+  <div class="bia-aviso">Sem spam. Apenas conteúdo relevante para afiliados.</div>
+</div>
 
 <div class="cta-final">
   <h2>Pronto para começar<br>com <span>R$10?</span></h2>
@@ -327,7 +507,6 @@ footer p { font-size: .68rem; color: rgba(244,241,237,.15); }
       Ainda tenho dúvidas — falar com Leonardo
     </a>
   </div>
-  <!-- FRASE CORRIGIDA (Opção 2) -->
   <p class="aviso">Cadastro grátis. Não pedimos cartão de crédito – apenas sua chave PIX para os sorteios e recebimentos.</p>
 </div>
 
